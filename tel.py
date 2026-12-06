@@ -8,7 +8,7 @@ from main import run_turn, conversations
 
 load_dotenv()
 
-bot = telebot.TeleBot(token=os.getenv("token"))
+bot = telebot.TeleBot(token=os.getenv("token"), threaded=False)
 
 ALLOWED_USER_ID = os.getenv("user_id")
 

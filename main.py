@@ -360,6 +360,7 @@ def run_turn(chat_id, user_content):
 
                 messages.append({"role": "assistant", "content": response.content})
                 messages.append({"role": "user", "content": tool_results})
+    
     except Exception as e:
         del messages[start:]
         return f"Mesage: {e}"
