@@ -17,7 +17,7 @@ def get_calendar_id(message):
 
 
 def allowed(message):
-    return message.chat.type == "private" and int(message.from_user.id) in CALENDARS
+    return message.chat.type == "private" and str(message.from_user.id) in CALENDARS
 
 def send(chat_id, text):
 
