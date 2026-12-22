@@ -13,7 +13,7 @@ from googleapiclient.errors import HttpError
 # If modifying these scopes, delete the file token.json.
 SCOPES = ["https://www.googleapis.com/auth/calendar.events"]
 load_dotenv()
-CALENDAR_ID = os.getenv("CALENDAR_ID")
+
 
 tz = timezone(timedelta(hours=5))
 
@@ -30,7 +30,7 @@ else:
 service = build("calendar", "v3", credentials=creds)
 
 
-def main(start, end):
+def main(calendar_id, start, end):
   """Shows basic usage of the Google Calendar API.
   Prints the start and name of the next 10 events on the user's calendar.
   """
@@ -51,7 +51,7 @@ def main(start, end):
   events_result = (
       service.events()
       .list(
-          calendarId=CALENDAR_ID,
+          calendarId=calendar_id,
           timeMin=day_start.isoformat(),
           timeMax=day_end.isoformat(),
           maxResults=20,
@@ -81,7 +81,7 @@ def main(start, end):
 
 
 
-def create_calendar_event(title, start, end):
+def create_calendar_event(calendar_id, title, start, end):
 
   body = {
      "summary": title,
@@ -90,7 +90,7 @@ def create_calendar_event(title, start, end):
     }
 
   try:
-     event = service.events().insert(calendarId=CALENDAR_ID, body=body).execute()
+     event = service.events().insert(calendarId=calendar_id, body=body).execute()
      
   except HttpError as error:
      return json.dumps({"status": "error", "message": f"{error}"})
